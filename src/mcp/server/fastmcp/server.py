@@ -350,6 +350,13 @@ class FastMCP(Generic[LifespanResultT]):
 
         try:
             content = await resource.read()
+
+            if isinstance(content, list):
+                return [
+                    ReadResourceContents(content=str(c), mime_type=resource.mime_type)
+                    for c in content
+                ]
+
             return [ReadResourceContents(content=content, mime_type=resource.mime_type)]
         except Exception as e:
             logger.exception(f"Error reading resource {uri}")
